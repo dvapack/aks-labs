@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/products">Товары</a> Категории</nav>
+<h1>Категории</h1>
+<p th:if="${param.inUse != null}">В категории есть товары. Перед удалением перенесите их в другую категорию.</p>
+<table>
+    <tr><th>Название</th><th>Описание</th><th></th></tr>
+    <tr th:each="item : ${categories}">
+        <td th:text="${item.name}"></td>
+        <td th:text="${item.description}"></td>
+        <td>
+            <form method="post" action="/categories/delete">
+                <input type="hidden" name="id" th:value="${item.id}">
+                <a th:href="@{/categories(id=${item.id})}">Изменить</a>
+                <button>Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<h2 th:text="${category == null ? 'Новая категория' : 'Изменение категории'}"></h2>
+<form method="post" action="/categories">
+    <input type="hidden" name="id" th:value="${category?.id}">
+    <label>Название
+        <input name="name" th:value="${category?.name}" maxlength="80" required>
+    </label>
+    <label>Описание
+        <input name="description" th:value="${category?.description}" maxlength="250">
+    </label>
+    <button>Сохранить</button>
+    <a th:if="${category != null}" href="/categories">Отмена</a>
+</form>
+</body>
+</html>

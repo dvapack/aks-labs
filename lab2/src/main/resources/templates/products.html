@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Товары</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>Товары <a href="/categories">Категории</a></nav>
+<h1>Товары</h1>
+<table>
+    <tr><th>Название</th><th>Категория</th><th>Цена, руб.</th><th>Остаток, шт.</th><th></th></tr>
+    <tr th:each="item : ${products}">
+        <td th:text="${item.name}"></td>
+        <td th:text="${item.categoryName}"></td>
+        <td th:text="${item.price}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td>
+            <form method="post" action="/products/delete">
+                <input type="hidden" name="id" th:value="${item.id}">
+                <a th:href="@{/products(id=${item.id})}">Изменить</a>
+                <button>Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<p th:if="${categories.isEmpty()}">Сначала <a href="/categories">добавьте категорию</a>.</p>
+<th:block th:unless="${categories.isEmpty()}">
+<h2 th:text="${product == null ? 'Новый товар' : 'Изменение товара'}"></h2>
+<form method="post" action="/products">
+    <input type="hidden" name="id" th:value="${product?.id}">
+    <label>Название
+        <input name="name" th:value="${product?.name}" maxlength="100" required>
+    </label>
+    <label>Категория
+        <select name="categoryId" required>
+            <option th:each="category : ${categories}" th:value="${category.id}"
+                    th:text="${category.name}" th:selected="${product != null and category.id == product.categoryId}"></option>
+        </select>
+    </label>
+    <label>Цена, руб.
+        <input type="number" name="price" th:value="${product?.price}" min="0" max="99999999.99" step="0.01" required>
+    </label>
+    <label>Остаток, шт.
+        <input type="number" name="quantity" th:value="${product?.quantity}" min="0" max="2147483647" required>
+    </label>
+    <button>Сохранить</button>
+    <a th:if="${product != null}" href="/products">Отмена</a>
+</form>
+</th:block>
+</body>
+</html>
