@@ -1,0 +1,5 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.1">
+    <persistence-unit name="stationery" transaction-type="JTA">
+        <jta-data-source>jdbc/Stationery</jta-data-source>
+    </persistence-unit>
+</persistence>
