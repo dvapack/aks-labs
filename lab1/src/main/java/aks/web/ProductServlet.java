@@ -1,8 +1,8 @@
 package aks.web;
 
 import aks.dto.ProductView;
-import aks.service.InvalidDataException;
 import aks.service.CategoryService;
+import aks.service.InvalidDataException;
 import aks.service.ProductService;
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
@@ -26,7 +26,7 @@ public class ProductServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String id = request.getParameter("id");
-        if (id != null) {
+        if (id != null && !id.isEmpty()) {
             ProductView product;
             try {
                 product = products.find(Integer.parseInt(id));
@@ -46,7 +46,8 @@ public class ProductServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         String id = request.getParameter("id");
         if (id == null) {
@@ -72,8 +73,9 @@ public class ProductServlet extends HttpServlet {
             }
             response.sendRedirect("products");
         } catch (InvalidDataException e) {
+            response.setStatus(400);
             request.setAttribute("validationMessage", e.getMessage());
-            response.sendError(400);
+            doGet(request, response);
         } catch (NumberFormatException e) {
             response.sendError(400);
         }

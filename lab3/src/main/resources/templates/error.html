@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ошибка</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/products">Товары</a> <a href="/categories">Категории</a></nav>
+<h1>Не удалось выполнить операцию</h1>
+<p th:text="${detail ?: 'Проверьте данные и повторите попытку.'}"></p>
+</body>
+</html>

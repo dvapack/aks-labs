@@ -8,11 +8,6 @@
 <body>
 <nav><a href="/products">Товары</a> <a href="/categories">Категории</a></nav>
 <h1>Не удалось выполнить операцию</h1>
-<p th:if="${detail != null}" th:text="${detail}"></p>
-<div th:unless="${detail != null}" th:switch="${status}">
-    <p th:case="400">Проверьте значения полей формы и номер записи.</p>
-    <p th:case="404">Страница не найдена.</p>
-    <p th:case="*">Повторите попытку позже.</p>
-</div>
+<p th:text="${detail ?: 'Проверьте данные и повторите попытку.'}"></p>
 </body>
 </html>

@@ -9,6 +9,9 @@
 <body>
 <nav>Товары <a href="categories">Категории</a></nav>
 <h1>Товары</h1>
+<c:if test="${not empty validationMessage}">
+    <p><c:out value="${validationMessage}"/></p>
+</c:if>
 <table>
     <tr><th>Название</th><th>Категория</th><th>Цена, руб.</th><th>Остаток, шт.</th><th></th></tr>
     <c:forEach var="item" items="${products}">

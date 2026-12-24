@@ -9,6 +9,9 @@
 <body>
 <nav><a href="products">Товары</a> Категории</nav>
 <h1>Категории</h1>
+<c:if test="${not empty validationMessage}">
+    <p><c:out value="${validationMessage}"/></p>
+</c:if>
 <c:if test="${param.inUse}">
     <p>В категории есть товары. Перед удалением перенесите их в другую категорию.</p>
 </c:if>

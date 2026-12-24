@@ -1,8 +1,8 @@
 package aks.web;
 
 import aks.dto.CategoryView;
-import aks.service.InvalidDataException;
 import aks.service.CategoryService;
+import aks.service.InvalidDataException;
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,7 +21,7 @@ public class CategoryServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String id = request.getParameter("id");
-        if (id != null) {
+        if (id != null && !id.isEmpty()) {
             CategoryView category;
             try {
                 category = categories.find(Integer.parseInt(id));
@@ -40,7 +40,8 @@ public class CategoryServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
         request.setCharacterEncoding("UTF-8");
         String id = request.getParameter("id");
         if (id == null) {
@@ -49,11 +50,8 @@ public class CategoryServlet extends HttpServlet {
         }
         try {
             if ("delete".equals(request.getParameter("action"))) {
-                if (!categories.delete(Integer.parseInt(id))) {
-                    response.sendRedirect("categories?inUse=true");
-                    return;
-                }
-                response.sendRedirect("categories");
+                boolean deleted = categories.delete(Integer.parseInt(id));
+                response.sendRedirect(deleted ? "categories" : "categories?inUse=true");
                 return;
             }
 
@@ -66,8 +64,9 @@ public class CategoryServlet extends HttpServlet {
             }
             response.sendRedirect("categories");
         } catch (InvalidDataException e) {
+            response.setStatus(400);
             request.setAttribute("validationMessage", e.getMessage());
-            response.sendError(400);
+            doGet(request, response);
         } catch (NumberFormatException e) {
             response.sendError(400);
         }
